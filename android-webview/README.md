@@ -1,0 +1,2 @@
+# Lumivex Labs — Android WebView test
+Android 6.0+ / Kotlin. Opens https://lumivexsoft.com/ without requiring a gesture for media playback. This is a debug test app, not a modification to the browser-based website. Requires a working HTTPS site and up-to-date Android System WebView. Build with JDK 17, Gradle 8.9, Android SDK 35: gradle :app:assembleDebug. The GitHub Actions workflow publishes a ZIP artifact containing the debug APK. Audio also depends on device media volume and the video actually containing an audio track.
