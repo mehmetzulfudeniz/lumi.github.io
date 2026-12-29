@@ -48,17 +48,39 @@
 @media(max-width:600px){.lumivex-winter-snow i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce),print{.lumivex-winter-snow{display:none}}
 
-/* Low, softly shaded snow accumulation along the viewport edge. */
-.lumivex-winter-snow::after{content:"";position:absolute;inset:auto 0 0;height:14px;pointer-events:none;opacity:.92;filter:drop-shadow(0 -1px 1px rgba(104,146,177,.35));background:
-radial-gradient(ellipse 13% 90% at 3% 100%,#f6fbff 94%,transparent 100%),
-radial-gradient(ellipse 15% 62% at 17% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 12% 78% at 31% 100%,#f5faff 94%,transparent 100%),
-radial-gradient(ellipse 14% 55% at 45% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 15% 86% at 59% 100%,#f5faff 94%,transparent 100%),
-radial-gradient(ellipse 13% 63% at 74% 100%,#f8fcff 94%,transparent 100%),
-radial-gradient(ellipse 16% 80% at 89% 100%,#f5faff 94%,transparent 100%),
-linear-gradient(to top,#c7ddeb 0,#edf5fb 20%,transparent 36%)}
-@media(max-width:600px){.lumivex-winter-snow::after{height:8px}}
+/* Organic, softly sculpted snow accumulation along the viewport edge. */
+.lumivex-winter-snow{
+ --lumivex-bank-height:24px;
+ --lumivex-bank-contour:
+  radial-gradient(ellipse 10% 92% at 2% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 12% 54% at 13% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 9% 75% at 24% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 13% 45% at 33% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 11% 87% at 44% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 8% 64% at 55% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 12% 41% at 65% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 10% 82% at 75% 100%,#000 98%,transparent 100%),
+  radial-gradient(ellipse 10% 55% at 86% 100%,#000 97%,transparent 100%),
+  radial-gradient(ellipse 11% 94% at 98% 100%,#000 98%,transparent 100%),
+  linear-gradient(to top,#000 0 28%,transparent 29%);
+}
+.lumivex-winter-snow::before,.lumivex-winter-snow::after{
+ content:"";position:absolute;inset:auto 0 0;pointer-events:none;
+ -webkit-mask-image:var(--lumivex-bank-contour);mask-image:var(--lumivex-bank-contour);
+}
+.lumivex-winter-snow::before{height:calc(var(--lumivex-bank-height) + 2px);background:linear-gradient(to bottom,rgba(123,158,183,.46),rgba(174,201,222,.32));}
+.lumivex-winter-snow::after{
+ height:var(--lumivex-bank-height);
+ background:
+  radial-gradient(ellipse at 9% 23%,rgba(255,255,255,.95) 0,transparent 23%),
+  radial-gradient(ellipse at 28% 89%,rgba(153,190,218,.22) 0,transparent 18%),
+  radial-gradient(ellipse at 45% 18%,rgba(255,255,255,.96) 0,transparent 22%),
+  radial-gradient(ellipse at 67% 99%,rgba(144,182,211,.22) 0,transparent 22%),
+  radial-gradient(ellipse at 83% 31%,rgba(255,255,255,.98) 0,transparent 24%),
+  linear-gradient(to bottom,#fff 0%,#f8fcff 40%,#e5f0f8 78%,#c8ddec 100%);
+}
+#bar:not([hidden])~.lumivex-winter-snow{--lumivex-bank-height:10px}
+@media(max-width:600px){.lumivex-winter-snow{--lumivex-bank-height:13px}#bar:not([hidden])~.lumivex-winter-snow{--lumivex-bank-height:8px}}
 </style>
 </head><body><div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Lumivex Labs tanıtım filmi" tabindex="0" hidden><video id="introVideo" playsinline preload="auto" poster="assets/brand-film.webp" src="assets/brand-film.mp4"></video><div class="intro-top"><div class="intro-controls"><button id="introSkip" type="button">Geç ↗</button></div></div><p id="introAudioNote" class="intro-audio-note" hidden aria-live="polite">Sesli izlemek için ekrana dokunun</p><div class="intro-bottom"><div class="intro-meta"><span>CODE. CREATE. INNOVATE.</span><span>01 / BRAND FILM</span></div><div class="intro-track"><span id="introProgress"></span></div></div></div><header class="header"><div class="wrap nav"><a href="#home" class="brand" aria-label="Lumivex Labs"><img src="assets/brand.webp" alt=""><div class="wordmark">Lumivex<span>LABS</span></div></a><nav class="navlinks" aria-label="Ana menü"><a href="#products" data-en="Products">Ürünler</a><a href="#websites" data-en="Web projects">Web Projelerimiz</a><a href="#approach" data-en="Our approach">Yaklaşımımız</a><a href="#about" data-en="About us">Hakkımızda</a><a href="#contact" data-en="Contact">İletişim</a></nav><div class="nav-controls"><button id="lang" class="lang" aria-label="Switch to English">EN</button><button class="menu" id="menu" aria-expanded="false" aria-controls="mobile" aria-label="Menü">☰</button></div></div><nav id="mobile" class="mobile-nav"><a href="#products" data-en="Products">Ürünler</a><a href="#websites" data-en="Web projects">Web Projelerimiz</a><a href="#approach" data-en="Our approach">Yaklaşımımız</a><a href="#about" data-en="About us">Hakkımızda</a><a href="#contact" data-en="Contact">İletişim</a></nav></header>
 <main id="home"><section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow" data-en="Independent software studio">Bağımsız yazılım geliştirme stüdyosu</div><h1 tabindex="-1"><span style="color:inherit" data-en="At Lumivex Labs, we turn ideas into">Lumivex Labs ile fikirleri</span><span data-en="digital products.">dijital ürünlere dönüştürüyoruz.</span></h1><p class="lead" data-en="At Lumivex Labs, we bring ideas to life through code, developing mobile applications, web technologies and intelligent digital products.">Lumivex Labs olarak fikirleri kodla hayata geçiriyor; mobil uygulamalar, web teknolojileri ve akıllı dijital ürünler geliştiriyoruz.</p><div class="actions"><a class="btn" href="#products"><span data-en="Explore our products">Ürünlerimizi keşfedin</span> ↗</a><button class="btn secondary" data-film="brand"><span data-en="Watch brand film">Marka filmini izleyin</span> ▷</button></div></div><div class="device-showcase" aria-hidden="true"><div class="laptop"><div class="device-screen"><img src="assets/brand.webp" alt=""><strong>Lumivex <small>LABS</small></strong></div></div><div class="phone"><div class="device-screen"><img src="assets/brand.webp" alt=""><strong>Lumivex <small>LABS</small></strong></div></div></div></div></section>
