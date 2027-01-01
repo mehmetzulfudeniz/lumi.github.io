@@ -4,17 +4,13 @@
   const intro = document.getElementById('intro');
   const image = dialog?.querySelector('img');
   const button = document.getElementById('birthday-welcome-close');
-  const storageKey = 'lumivex-birthday-sait-2027-dismissed';
   // The birthday announcement is for 1 January, Istanbul time.
   const starts = Date.parse('2027-01-01T00:00:00+03:00');
   const ends = Date.parse('2027-01-02T00:00:00+03:00');
-  if (!dialog || !image || !button || Date.now() < starts || Date.now() >= ends ||
-      (location.hash && location.hash !== '#home')) return;
-  try { if (sessionStorage.getItem(storageKey) === '1') return; } catch {}
+  if (!dialog || !image || !button || Date.now() < starts || Date.now() >= ends) return;
   let shown = false, observer, previousFocus;
   function finish() {
     document.body.classList.remove('birthday-welcome-open');
-    try { sessionStorage.setItem(storageKey, '1'); } catch {}
     if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
   }
   function dismiss() {
@@ -47,6 +43,15 @@
     observer = new MutationObserver(openIfReady);
     observer.observe(intro, {attributes:true,attributeFilter:['hidden']});
   }
+  // Closing applies only to this page load. At midnight, close any open announcement.
+  function closeWhenExpired() {
+    if (Date.now() >= ends) {
+      observer?.disconnect();
+      if (dialog.hasAttribute('open')) dismiss();
+    }
+  }
+  setTimeout(closeWhenExpired, Math.max(0, ends - Date.now()));
+  document.addEventListener('visibilitychange', closeWhenExpired);
   image.src = image.dataset.src;
   openIfReady();
 })();
