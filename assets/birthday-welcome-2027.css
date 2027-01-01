@@ -9,3 +9,8 @@
 body.birthday-welcome-open{overflow:hidden}
 @supports(height:100dvh){#lumivex-birthday-welcome{width:min(540px,calc(100vw - 28px),calc(100dvh - 96px));max-height:calc(100dvh - 24px)}}
 @media(max-height:390px){#lumivex-birthday-welcome{width:min(390px,calc(100vw - 28px),calc(100vh - 76px))}#lumivex-birthday-welcome button{min-height:42px;padding:9px}}
+
+/* Confetti overlay is decorative and never intercepts the Continue button. */
+#lumivex-birthday-welcome .birthday-art{position:relative;overflow:hidden}
+#birthday-confetti{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#birthday-confetti{display:none}}
