@@ -1,0 +1,11 @@
+/* One-day home welcome: preserve the existing brand film and page layout. */
+#lumivex-birthday-welcome:not([open]){display:none}
+#lumivex-birthday-welcome{box-sizing:border-box;position:fixed;inset:0;margin:auto;z-index:2147483000;width:min(540px,calc(100vw - 28px),calc(100vh - 96px));max-width:none;max-height:calc(100vh - 24px);padding:0;border:1px solid #4084a7;border-radius:16px;background:#091b2a;color:#fff;box-shadow:0 22px 80px #0009;overflow:auto}
+#lumivex-birthday-welcome::backdrop{background:rgba(4,14,26,.84)}
+#lumivex-birthday-welcome img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+#lumivex-birthday-welcome button{display:block;width:100%;min-height:52px;border:0;border-top:1px solid #315a75;padding:14px 18px;background:#102b42;color:#e9f7ff;font:inherit;font-weight:650;cursor:pointer}
+#lumivex-birthday-welcome button:hover{background:#194364}
+#lumivex-birthday-welcome button:focus-visible{outline:2px solid #5de2ff;outline-offset:-4px}
+body.birthday-welcome-open{overflow:hidden}
+@supports(height:100dvh){#lumivex-birthday-welcome{width:min(540px,calc(100vw - 28px),calc(100dvh - 96px));max-height:calc(100dvh - 24px)}}
+@media(max-height:390px){#lumivex-birthday-welcome{width:min(390px,calc(100vw - 28px),calc(100vh - 76px))}#lumivex-birthday-welcome button{min-height:42px;padding:9px}}
